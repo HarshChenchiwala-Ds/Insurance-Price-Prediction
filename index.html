@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insurance Premium Prediction</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Insurance Premium Predictor</h2>
+        <form action="/predict" method="post">
+            <label>Age:</label>
+            <select name="age" required>
+                <option value="Normal">Select Age</option>
+                {%for i in range(1, 51)%}
+                    <option value={{i}}>{{i}}</option>
+                {%endfor%}
+            </select>
+           
+            <label>BMI Category:</label>
+            <select name="BMI_Category" required>
+                <option value="Normal">Normal</option>
+                <option value="Obesity">Obesity</option>
+                <option value="Overweight">Overweight</option>
+                <option value="Underweight">Underweight</option>
+            </select>
+
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label>Smoking Status:</label>
+            <select name="smoker" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Region:</label>
+            <select name="region" required>
+                <option value="Northeast">Northeast</option>
+                <option value="Northwest">Northwest</option>
+                <option value="Southeast">Southeast</option>
+                <option value="Southwest">Southwest</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+        <h3>{{ prediction_text }}</h3>
+    </div>
+</body>
+</html>
